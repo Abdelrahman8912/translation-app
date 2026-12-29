@@ -10,25 +10,19 @@ Original file is located at
 !pip install --upgrade pip
 !pip install transformers gradio torch sentencepiece huggingface-hub --quiet
 
-# الخطوة 1: تثبيت مكتبات Hugging Face
 !pip install transformers sentencepiece torch -q
 
-# الخطوة 2: استيراد pipeline
 from transformers import pipeline
 
-# الخطوة 3: اختيار الموديل المناسب
 translator = pipeline("translation", model="Helsinki-NLP/opus-mt-ar-en")
 
-# الخطوة 4: تجربة الترجمة
-# text = "أحياناً أزور صديقي في الجامعة"
-# result = translator(text)[0]['translation_text']
+
 
 !pip install transformers gradio torch sentencepiece --quiet
 
 from transformers import pipeline, AutoTokenizer, AutoModelForSeq2SeqLM
 import gradio as gr
 
-# 🔹 اللغات المدعومة
 SUPPORTED_LANGS = {
     "English": "en",
     "Arabic": "ar",
@@ -39,7 +33,6 @@ _translation_pipelines = {}
 _grammar_pipelines = {}
 
 
-# 🔹 دالة تحميل موديل الترجمة
 def get_translation_pipeline(src, tgt):
     key = f"{src}-{tgt}"
     if key in _translation_pipelines:
@@ -52,7 +45,6 @@ def get_translation_pipeline(src, tgt):
     return pipe
 
 
-# 🔹 دالة تحميل موديل تصحيح القواعد حسب اللغة
 def get_grammar_pipeline(lang):
     if lang in _grammar_pipelines:
         return _grammar_pipelines[lang]
@@ -68,7 +60,6 @@ def get_grammar_pipeline(lang):
     return pipe
 
 
-# 🔹 دالة الترجمة
 def translate(text, src_lang, tgt_lang):
     if not text.strip():
         return "⚠️ الرجاء إدخال نص."
@@ -81,10 +72,9 @@ def translate(text, src_lang, tgt_lang):
     return result
 
 
-# 🔹 دالة تصحيح القواعد (إنجليزي + عربي)
 def grammar_check(text, lang):
     if not text.strip():
-        return "⚠️ الرجاء إدخال نص."
+        return " الرجاء إدخال نص."
     pipe = get_grammar_pipeline(lang)
     result = pipe(text)[0]
     if "generated_text" in result:
@@ -94,7 +84,6 @@ def grammar_check(text, lang):
     return str(result)
 
 
-# 🔹 واجهة Gradio
 def launch_demo():
     with gr.Blocks() as demo:
         gr.Markdown("## 🌍 Language Translation & Grammar Correction Tool (Arabic + English)")
@@ -117,7 +106,6 @@ def launch_demo():
     demo.launch(share=True)
 
 
-# ✅ تشغيل التطبيق
 launch_demo()
 
 Running on public URL: https://xxxx.gradio.live
